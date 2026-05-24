@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartAgri Solutions – L'irrigation de demain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    /* ── TOKENS ─────────────────────────────────── */
+    :root {
+      --green-deep:   #0d3d2b;
+      --green-mid:    #1a6645;
+      --green-light:  #2e9e68;
+      --green-glow:   #3ec97a;
+      --earth:        #b87333;
+      --earth-light:  #e8a96a;
+      --blue-tech:    #1a7bb9;
+      --blue-glow:    #56b4ef;
+      --white:        #f8faf7;
+      --gray-soft:    #e8ede9;
+      --gray-mid:     #aabcad;
+      --dark:         #091c14;
+      --text-body:    #2a3d2e;
+
+      --radius-card:  18px;
+      --shadow-card:  0 8px 40px rgba(13,61,43,.13);
+      --transition:   0.32s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ── RESET ──────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--text-body);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ── UTILITY ─────────────────────────────────── */
+    .container { width: 90%; max-width: 1200px; margin-inline: auto; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'DM Sans', sans-serif; font-size: .78rem; font-weight: 500;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--green-light); background: rgba(46,158,104,.1);
+      border: 1px solid rgba(46,158,104,.25);
+      padding: 5px 14px; border-radius: 99px; margin-bottom: 18px;
+    }
+    .section-tag::before { content:''; width:7px; height:7px; border-radius:50%; background:var(--green-glow); flex-shrink:0; }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      font-weight: 800; line-height: 1.15;
+      color: var(--green-deep);
+    }
+    .section-sub {
+      font-size: 1.05rem; color: #4d6655; max-width: 600px; margin-top: 14px; font-weight: 300;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px; border-radius: 99px;
+      font-family: 'DM Sans', sans-serif; font-size: .95rem; font-weight: 500;
+      cursor: pointer; border: none; transition: var(--transition);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green-light), var(--green-deep));
+      color: #fff; box-shadow: 0 4px 24px rgba(46,158,104,.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(46,158,104,.45); }
+    .btn-outline {
+      background: transparent; color: var(--green-deep);
+      border: 2px solid rgba(13,61,43,.3);
+    }
+    .btn-outline:hover { background: var(--green-deep); color: #fff; border-color: var(--green-deep); }
+    .btn-white {
+      background: #fff; color: var(--green-deep);
+      box-shadow: 0 4px 20px rgba(0,0,0,.12);
+    }
+    .btn-white:hover { background: var(--gray-soft); transform: translateY(-2px); }
+
+    /* ── NOISE TEXTURE OVERLAY ───────────────────── */
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+
+    /* ═══════════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════════ */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 18px 0;
+      transition: background var(--transition), box-shadow var(--transition), padding var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(248,250,247,.96);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 2px 30px rgba(13,61,43,.1);
+      padding: 12px 0;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.15rem;
+      color: var(--green-deep);
+    }
+    .nav-logo .logo-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--green-light), var(--green-deep));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.1rem; box-shadow: 0 4px 16px rgba(46,158,104,.35);
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .nav-links a {
+      padding: 7px 16px; border-radius: 99px; font-size: .9rem; font-weight: 500;
+      color: var(--green-deep); transition: var(--transition);
+    }
+    .nav-links a:hover { background: rgba(13,61,43,.08); }
+    .nav-cta { margin-left: 12px; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      padding: 8px; border-radius: 8px; background: transparent; border: none;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px; background: var(--green-deep);
+      border-radius: 2px; transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; flex-direction: column; gap: 4px;
+      background: rgba(248,250,247,.98); backdrop-filter: blur(20px);
+      padding: 16px 20px 24px; border-bottom: 1px solid var(--gray-soft);
+    }
+    .mobile-menu a {
+      padding: 12px 16px; border-radius: 12px; font-weight: 500;
+      color: var(--green-deep); transition: var(--transition);
+    }
+    .mobile-menu a:hover { background: rgba(13,61,43,.08); }
+    .mobile-menu .btn { margin-top: 8px; justify-content: center; }
+
+    /* ═══════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════ */
+    #accueil {
+      min-height: 100vh;
+      background: var(--green-deep);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: center;
+      padding-top: 100px;
+    }
+
+    /* animated gradient mesh */
+    .hero-mesh {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 40%, rgba(46,158,104,.28) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 15% 70%, rgba(26,123,185,.18) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 60% 80%, rgba(184,115,51,.12) 0%, transparent 60%);
+      animation: meshPulse 8s ease-in-out infinite alternate;
+    }
+    @keyframes meshPulse {
+      from { opacity: .7; transform: scale(1); }
+      to   { opacity: 1;  transform: scale(1.04); }
+    }
+
+    /* grid lines */
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 60px;
+    }
+    .hero-text { padding-block: 60px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+      border-radius: 99px; padding: 6px 16px; margin-bottom: 28px;
+      font-size: .8rem; font-weight: 500; color: rgba(255,255,255,.9);
+      letter-spacing: .1em; text-transform: uppercase;
+    }
+    .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-glow); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+    .hero-headline {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 800; line-height: 1.1;
+      color: #fff; margin-bottom: 24px;
+    }
+    .hero-headline .accent { color: var(--green-glow); }
+    .hero-sub {
+      font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,.72);
+      max-width: 500px; margin-bottom: 40px; line-height: 1.7;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-hero-primary {
+      background: linear-gradient(135deg, var(--green-glow), var(--green-light));
+      color: var(--green-deep); font-weight: 700;
+      box-shadow: 0 6px 30px rgba(62,201,122,.35);
+    }
+    .btn-hero-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(62,201,122,.45); }
+    .btn-hero-outline {
+      background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.3); color: #fff;
+    }
+    .btn-hero-outline:hover { background: rgba(255,255,255,.2); }
+
+    /* dashboard visual */
+    .hero-visual {
+      position: relative; z-index: 1; display: flex; justify-content: center;
+    }
+    .dashboard-card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 24px; backdrop-filter: blur(16px);
+      padding: 24px; width: 100%; max-width: 460px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.35);
+      animation: floatY 6s ease-in-out infinite;
+    }
+    @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+    .dash-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .dash-title { font-family: 'Syne', sans-serif; font-weight: 700; color: #fff; font-size: 1rem; }
+    .dash-status {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(62,201,122,.15); border: 1px solid rgba(62,201,122,.3);
+      color: var(--green-glow); font-size: .75rem; font-weight: 500;
+      padding: 4px 12px; border-radius: 99px;
+    }
+    .dash-status::before { content:''; width:6px;height:6px;border-radius:50%;background:var(--green-glow);animation:pulse 2s infinite; }
+    .dash-metrics {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 20px;
+    }
+    .dash-metric {
+      background: rgba(255,255,255,.07); border-radius: 14px;
+      padding: 14px 12px; text-align: center;
+      border: 1px solid rgba(255,255,255,.09);
+    }
+    .dash-metric .val {
+      font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; color: #fff;
+    }
+    .dash-metric .lbl { font-size: .72rem; color: rgba(255,255,255,.55); margin-top: 4px; }
+    .dash-metric .unit { font-size: .75rem; color: var(--green-glow); }
+    .dash-chart { background: rgba(255,255,255,.05); border-radius: 14px; padding: 16px; border: 1px solid rgba(255,255,255,.08); }
+    .chart-label { font-size: .75rem; color: rgba(255,255,255,.5); margin-bottom: 12px; }
+    .bars { display: flex; align-items: flex-end; gap: 6px; height: 64px; }
+    .bar {
+      flex: 1; border-radius: 4px 4px 0 0;
+      background: linear-gradient(to top, var(--green-light), var(--green-glow));
+      opacity: .75; transition: opacity .3s;
+    }
+    .bar:hover { opacity: 1; }
+    .bar.peak { background: linear-gradient(to top, var(--blue-tech), var(--blue-glow)); opacity: .9; }
+    .dash-sensors {
+      display: flex; gap: 10px; margin-top: 14px;
+    }
+    .sensor-chip {
+      flex: 1; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px; padding: 10px 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .sensor-icon { font-size: 1.3rem; }
+    .sensor-info .s-label { font-size: .7rem; color: rgba(255,255,255,.5); }
+    .sensor-info .s-val { font-size: .92rem; font-weight: 600; color: #fff; }
+
+    /* floating badges */
+    .float-badge {
+      position: absolute; background: rgba(255,255,255,.12);
+      backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.2);
+      border-radius: 14px; padding: 10px 16px; white-space: nowrap;
+      color: #fff; font-size: .82rem; font-weight: 500;
+    }
+    .fb1 { top: -20px; right: -10px; animation: floatY 4.5s 1s ease-in-out infinite; }
+    .fb2 { bottom: 30px; left: -20px; animation: floatY 5.5s 2s ease-in-out infinite; }
+
+    /* hero scroll arrow */
+    .scroll-hint {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,.4); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .scroll-arrow { width: 24px; height: 24px; border-right: 2px solid rgba(255,255,255,.35); border-bottom: 2px solid rgba(255,255,255,.35); transform: rotate(45deg); animation: scrollBounce 1.8s ease-in-out infinite; }
+    @keyframes scrollBounce { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(6px)} }
+
+    /* ═══════════════════════════════════════════════
+       STATS
+    ═══════════════════════════════════════════════ */
+    #stats {
+      padding: 80px 0;
+      background: var(--white);
+      position: relative;
+    }
+    #stats::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--green-glow), var(--blue-tech), var(--earth-light));
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 2px;
+      background: var(--gray-soft); border-radius: 24px; overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .stat-card {
+      background: var(--white); padding: 40px 28px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      transition: var(--transition); position: relative; overflow: hidden;
+    }
+    .stat-card::before {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--green-light), var(--green-glow));
+      transform: scaleX(0); transform-origin: left; transition: var(--transition);
+    }
+    .stat-card:hover::before { transform: scaleX(1); }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(13,61,43,.12); }
+    .stat-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 18px;
+    }
+    .stat-icon.green { background: rgba(46,158,104,.12); }
+    .stat-icon.blue  { background: rgba(26,123,185,.12); }
+    .stat-icon.earth { background: rgba(184,115,51,.12); }
+    .stat-icon.dark  { background: rgba(13,61,43,.1); }
+    .stat-number {
+      font-family: 'Syne', sans-serif; font-size: 2.4rem; font-weight: 800;
+      color: var(--green-deep); line-height: 1;
+    }
+    .stat-label { font-size: .9rem; color: #4d6655; margin-top: 8px; font-weight: 400; }
+    .stat-desc { font-size: .78rem; color: var(--gray-mid); margin-top: 4px; }
+
+    /* ═══════════════════════════════════════════════
+       SERVICES
+    ═══════════════════════════════════════════════ */
+    #services {
+      padding: 100px 0;
+      background: linear-gradient(180deg, var(--white) 0%, #f0f5f1 100%);
+    }
+    .services-header { text-align: center; margin-bottom: 60px; }
+    .services-header .section-sub { margin-inline: auto; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(2,1fr); gap: 24px;
+    }
+    .service-card {
+      background: var(--white); border-radius: var(--radius-card);
+      padding: 40px 36px; border: 1.5px solid var(--gray-soft);
+      box-shadow: var(--shadow-card); transition: var(--transition);
+      position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 16px;
+    }
+    .service-card::after {
+      content: ''; position: absolute; top: 0; right: 0;
+      width: 120px; height: 120px; border-radius: 0 0 0 100%;
+      background: rgba(46,158,104,.05); transition: var(--transition);
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(13,61,43,.16); border-color: rgba(46,158,104,.3); }
+    .service-card:hover::after { width: 180px; height: 180px; }
+    .service-num {
+      font-family: 'Syne', sans-serif; font-size: .75rem; font-weight: 700;
+      color: var(--green-light); letter-spacing: .12em; text-transform: uppercase;
+    }
+    .service-icon-wrap {
+      width: 64px; height: 64px; border-radius: 18px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+      background: linear-gradient(135deg, rgba(46,158,104,.12), rgba(62,201,122,.06));
+      border: 1.5px solid rgba(46,158,104,.2);
+    }
+    .service-title {
+      font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700;
+      color: var(--green-deep);
+    }
+    .service-desc { font-size: .95rem; color: #4d6655; font-weight: 300; line-height: 1.7; }
+    .service-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .tag {
+      background: rgba(13,61,43,.06); border-radius: 99px;
+      padding: 4px 12px; font-size: .75rem; color: var(--green-mid); font-weight: 500;
+    }
+
+    /* ═══════════════════════════════════════════════
+       TECHNOLOGY STRIP
+    ═══════════════════════════════════════════════ */
+    #technologie {
+      padding: 100px 0;
+      background: var(--green-deep);
+      position: relative; overflow: hidden;
+    }
+    #technologie::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(62,201,122,.12) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .tech-inner {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .tech-text .section-title { color: #fff; }
+    .tech-text .section-sub { color: rgba(255,255,255,.65); }
+    .tech-features { margin-top: 36px; display: flex; flex-direction: column; gap: 16px; }
+    .tech-feat {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px; padding: 18px 20px; transition: var(--transition);
+    }
+    .tech-feat:hover { background: rgba(255,255,255,.1); transform: translateX(4px); }
+    .feat-icon {
+      width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px;
+      background: rgba(62,201,122,.15); display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .feat-body h4 { font-family: 'Syne', sans-serif; color: #fff; font-size: .95rem; margin-bottom: 4px; }
+    .feat-body p { font-size: .85rem; color: rgba(255,255,255,.55); font-weight: 300; }
+
+    .tech-visual { display: flex; flex-direction: column; gap: 14px; }
+    .tech-card {
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px; padding: 22px 24px; transition: var(--transition);
+    }
+    .tech-card:hover { background: rgba(255,255,255,.1); }
+    .tc-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .tc-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .tc-dot.green { background: var(--green-glow); box-shadow: 0 0 8px var(--green-glow); }
+    .tc-dot.blue  { background: var(--blue-glow); box-shadow: 0 0 8px var(--blue-glow); }
+    .tc-dot.earth { background: var(--earth-light); box-shadow: 0 0 8px var(--earth-light); }
+    .tc-title { font-family: 'Syne', sans-serif; color: #fff; font-size: .9rem; font-weight: 700; }
+    .tc-bar { background: rgba(255,255,255,.1); border-radius: 99px; height: 8px; margin-bottom: 6px; overflow: hidden; }
+    .tc-fill { height: 100%; border-radius: 99px; transition: width 1.5s cubic-bezier(.4,0,.2,1); }
+    .tc-fill.green { background: linear-gradient(90deg, var(--green-light), var(--green-glow)); }
+    .tc-fill.blue  { background: linear-gradient(90deg, var(--blue-tech), var(--blue-glow)); }
+    .tc-fill.earth { background: linear-gradient(90deg, var(--earth), var(--earth-light)); }
+    .tc-stat { font-size: .78rem; color: rgba(255,255,255,.5); text-align: right; }
+
+    /* ═══════════════════════════════════════════════
+       ABOUT
+    ═══════════════════════════════════════════════ */
+    #a-propos {
+      padding: 100px 0;
+      background: var(--white);
+    }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+    }
+    .about-text { }
+    .about-lead { font-size: 1.05rem; color: #4d6655; font-weight: 300; line-height: 1.8; margin-top: 20px; }
+    .about-highlights { margin-top: 32px; display: flex; flex-direction: column; gap: 14px; }
+    .about-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 16px 18px; border-radius: 14px;
+      border: 1px solid var(--gray-soft); background: #fafcfa;
+      transition: var(--transition);
+    }
+    .about-item:hover { border-color: rgba(46,158,104,.3); background: rgba(46,158,104,.04); }
+    .about-item .ai-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+    .about-item h5 { font-family: 'Syne', sans-serif; font-size: .95rem; color: var(--green-deep); margin-bottom: 2px; }
+    .about-item p  { font-size: .85rem; color: #4d6655; font-weight: 300; }
+
+    .team-panel {
+      background: var(--green-deep); border-radius: 24px; padding: 36px 32px;
+      box-shadow: 0 20px 60px rgba(13,61,43,.22);
+    }
+    .team-panel h3 {
+      font-family: 'Syne', sans-serif; color: #fff; font-size: 1.25rem; font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .team-panel .tp-sub { font-size: .88rem; color: rgba(255,255,255,.6); margin-bottom: 28px; }
+    .team-members { display: flex; flex-direction: column; gap: 12px; }
+    .member {
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 14px; padding: 14px 16px; transition: var(--transition);
+    }
+    .member:hover { background: rgba(255,255,255,.12); transform: translateX(4px); }
+    .member-avatar {
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    }
+    .member-avatar.ceo   { background: rgba(62,201,122,.2); }
+    .member-avatar.eng   { background: rgba(26,123,185,.2); }
+    .member-avatar.dev   { background: rgba(86,180,239,.15); }
+    .member-avatar.tech  { background: rgba(184,115,51,.2); }
+    .member-avatar.sales { background: rgba(46,158,104,.2); }
+    .member-name { font-family: 'Syne', sans-serif; color: #fff; font-size: .88rem; font-weight: 700; }
+    .member-role { font-size: .78rem; color: rgba(255,255,255,.55); }
+    .member-badge {
+      margin-left: auto; background: rgba(62,201,122,.15); border: 1px solid rgba(62,201,122,.25);
+      border-radius: 99px; padding: 3px 10px; font-size: .7rem; color: var(--green-glow); font-weight: 500;
+      white-space: nowrap;
+    }
+    .manager-highlight {
+      margin-top: 20px; background: rgba(62,201,122,.12); border: 1px solid rgba(62,201,122,.25);
+      border-radius: 14px; padding: 16px 18px; display: flex; gap: 12px; align-items: center;
+    }
+    .mh-icon { font-size: 1.6rem; }
+    .mh-label { font-size: .75rem; color: rgba(255,255,255,.55); text-transform: uppercase; letter-spacing: .08em; }
+    .mh-name { font-family: 'Syne', sans-serif; color: var(--green-glow); font-size: .95rem; font-weight: 700; }
+
+    /* ═══════════════════════════════════════════════
+       CONTACT
+    ═══════════════════════════════════════════════ */
+    #contact {
+      padding: 100px 0;
+      background: linear-gradient(180deg, #f0f5f1 0%, var(--white) 100%);
+    }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start;
+    }
+    .contact-info { }
+    .contact-info .section-sub { max-width: 100%; }
+    .info-cards { margin-top: 32px; display: flex; flex-direction: column; gap: 14px; }
+    .info-card {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 16px 18px; border-radius: 14px;
+      background: var(--white); border: 1.5px solid var(--gray-soft);
+      box-shadow: 0 2px 16px rgba(13,61,43,.06); transition: var(--transition);
+    }
+    .info-card:hover { border-color: rgba(46,158,104,.3); box-shadow: 0 8px 30px rgba(13,61,43,.12); }
+    .ic-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+    .ic-label { font-size: .75rem; color: var(--gray-mid); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 2px; }
+    .ic-val { font-size: .92rem; color: var(--text-body); font-weight: 500; line-height: 1.5; }
+    .social-links { display: flex; gap: 10px; margin-top: 28px; }
+    .social-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 18px; border-radius: 99px; font-size: .85rem; font-weight: 500;
+      border: 1.5px solid var(--gray-soft); color: var(--text-body);
+      background: var(--white); transition: var(--transition);
+    }
+    .social-btn:hover { border-color: var(--green-light); color: var(--green-deep); background: rgba(46,158,104,.06); transform: translateY(-2px); }
+
+    /* form */
+    .contact-form-wrap {
+      background: var(--white); border-radius: 24px;
+      border: 1.5px solid var(--gray-soft); box-shadow: var(--shadow-card);
+      padding: 40px 36px;
+    }
+    .form-title { font-family: 'Syne', sans-serif; font-size: 1.35rem; font-weight: 700; color: var(--green-deep); margin-bottom: 28px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: .82rem; font-weight: 500; color: var(--text-body); }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 12px 16px; border-radius: 12px;
+      border: 1.5px solid var(--gray-soft); background: #fafcfa;
+      font-family: 'DM Sans', sans-serif; font-size: .93rem; color: var(--text-body);
+      transition: var(--transition); outline: none; resize: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--green-light);
+      box-shadow: 0 0 0 3px rgba(46,158,104,.12);
+    }
+    .form-group textarea { min-height: 130px; }
+    .form-submit { margin-top: 8px; width: 100%; justify-content: center; font-size: 1rem; padding: 15px; }
+    .form-note { font-size: .78rem; color: var(--gray-mid); text-align: center; margin-top: 12px; }
+
+    /* ═══════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════ */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.7);
+    }
+    .footer-top {
+      padding: 60px 0 40px;
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 40px; border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .footer-brand { }
+    .footer-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: #fff;
+      margin-bottom: 16px;
+    }
+    .footer-logo .logo-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--green-light), var(--green-deep));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1rem;
+    }
+    .footer-tagline { font-size: .88rem; font-weight: 300; line-height: 1.7; max-width: 240px; color: rgba(255,255,255,.5); }
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif; font-weight: 700; color: #fff;
+      font-size: .9rem; margin-bottom: 18px; letter-spacing: .04em;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      font-size: .87rem; color: rgba(255,255,255,.55); transition: var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--green-glow); }
+    .footer-bottom {
+      padding: 24px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-legal { font-size: .78rem; color: rgba(255,255,255,.3); line-height: 1.8; }
+    .footer-copy { font-size: .8rem; color: rgba(255,255,255,.3); }
+    .footer-copy span { color: var(--green-glow); }
+
+    /* ═══════════════════════════════════════════════
+       SCROLL REVEAL
+    ═══════════════════════════════════════════════ */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* ═══════════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .about-inner  { grid-template-columns: 1fr; }
+      .tech-inner   { grid-template-columns: 1fr; }
+      .footer-top   { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .contact-inner { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 28px 22px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .hero-btns { flex-direction: column; }
+      .social-links { flex-wrap: wrap; }
+    }
+
+    /* ── Success message ── */
+    .form-success {
+      display: none; background: rgba(46,158,104,.1); border: 1.5px solid rgba(46,158,104,.3);
+      border-radius: 14px; padding: 18px 20px; text-align: center;
+      color: var(--green-mid); font-weight: 500; margin-top: 12px;
+    }
+    .form-success.show { display: block; }
+
+    /* back-to-top */
+    #btt {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--green-deep); color: #fff; font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(13,61,43,.35); cursor: pointer;
+      border: none; opacity: 0; pointer-events: none; transition: var(--transition);
+    }
+    #btt.show { opacity: 1; pointer-events: auto; }
+    #btt:hover { background: var(--green-light); transform: translateY(-3px); }
+  </style>
+</head>
+<body>
+
+<!-- ──────────────── NAVBAR ──────────────── -->
+<header id="navbar">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="#accueil" class="nav-logo">
+        <div class="logo-icon">🌿</div>
+        SmartAgri Solutions
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#a-propos">À Propos</a></li>
+        <li><a href="#services">Nos Services</a></li>
+        <li><a href="#technologie">Technologie</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="https://app.smartagri.ma" target="_blank" rel="noopener" class="btn btn-primary nav-cta">
+        🔐 Plateforme Client
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#accueil"      onclick="closeMenu()">Accueil</a>
+    <a href="#a-propos"     onclick="closeMenu()">À Propos</a>
+    <a href="#services"     onclick="closeMenu()">Nos Services</a>
+    <a href="#technologie"  onclick="closeMenu()">Technologie</a>
+    <a href="#contact"      onclick="closeMenu()">Contact</a>
+    <a href="https://app.smartagri.ma" target="_blank" class="btn btn-primary" onclick="closeMenu()">🔐 Plateforme Client</a>
+  </div>
+</header>
+
+<!-- ──────────────── HERO ──────────────── -->
+<section id="accueil">
+  <div class="hero-mesh"></div>
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          AgriTech · IoT · Maroc · 2025
+        </div>
+        <h1 class="hero-headline">
+          L'irrigation de demain :<br>
+          Optimisez <span class="accent">chaque goutte</span><br>
+          avec l'IoT
+        </h1>
+        <p class="hero-sub">
+          Entreprise innovante spécialisée dans le développement et l'installation de systèmes d'irrigation connectés et automatisés via l'IoT — au service d'une agriculture marocaine durable et performante.
+        </p>
+        <div class="hero-btns">
+          <a href="#services" class="btn btn-hero-primary">🌱 Découvrir nos solutions</a>
+          <a href="#contact"  class="btn btn-hero-outline">📋 Demander un devis</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div style="position:relative; width:100%;">
+          <div class="dashboard-card">
+            <div class="dash-header">
+              <span class="dash-title">🌿 SmartAgri Dashboard</span>
+              <span class="dash-status">Actif en temps réel</span>
+            </div>
+            <div class="dash-metrics">
+              <div class="dash-metric">
+                <div class="val">68<span class="unit">%</span></div>
+                <div class="lbl">Humidité sol</div>
+              </div>
+              <div class="dash-metric">
+                <div class="val">24<span class="unit">°C</span></div>
+                <div class="lbl">Température</div>
+              </div>
+              <div class="dash-metric">
+                <div class="val">-38<span class="unit">%</span></div>
+                <div class="lbl">Eau économisée</div>
+              </div>
+            </div>
+            <div class="dash-chart">
+              <div class="chart-label">Consommation d'eau – 7 derniers jours</div>
+              <div class="bars">
+                <div class="bar" style="height:55%"></div>
+                <div class="bar" style="height:70%"></div>
+                <div class="bar" style="height:45%"></div>
+                <div class="bar peak" style="height:88%"></div>
+                <div class="bar" style="height:60%"></div>
+                <div class="bar" style="height:38%"></div>
+                <div class="bar" style="height:42%"></div>
+              </div>
+            </div>
+            <div class="dash-sensors">
+              <div class="sensor-chip">
+                <span class="sensor-icon">💧</span>
+                <div class="sensor-info">
+                  <div class="s-label">Débit</div>
+                  <div class="s-val">2.4 L/h</div>
+                </div>
+              </div>
+              <div class="sensor-chip">
+                <span class="sensor-icon">🌤️</span>
+                <div class="sensor-info">
+                  <div class="s-label">Météo</div>
+                  <div class="s-val">Ensoleillé</div>
+                </div>
+              </div>
+              <div class="sensor-chip">
+                <span class="sensor-icon">📡</span>
+                <div class="sensor-info">
+                  <div class="s-label">Capteurs</div>
+                  <div class="s-val">12 actifs</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="float-badge fb1">⚡ Automatisation active</div>
+          <div class="float-badge fb2">📲 Pilotable par smartphone</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Découvrir</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ──────────────── STATS ──────────────── -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <div class="stat-icon green">🗓️</div>
+        <div class="stat-number">2025</div>
+        <div class="stat-label">Année de création</div>
+        <div class="stat-desc">Fondée le 15 mai 2025</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-1">
+        <div class="stat-icon blue">💰</div>
+        <div class="stat-number">200K</div>
+        <div class="stat-label">Capital social (MAD)</div>
+        <div class="stat-desc">SARL AU – Casablanca</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-2">
+        <div class="stat-icon earth">👥</div>
+        <div class="stat-number">6</div>
+        <div class="stat-label">Experts IoT & Agri</div>
+        <div class="stat-desc">Équipe pluridisciplinaire</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-3">
+        <div class="stat-icon dark">🌍</div>
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Agri durable</div>
+        <div class="stat-desc">Solutions éco-responsables</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────── SERVICES ──────────────── -->
+<section id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <span class="section-tag">Nos Services</span>
+      <h2 class="section-title">Des solutions complètes pour<br>l'agriculture connectée</h2>
+      <p class="section-sub">De la conception à la maintenance, nous vous accompagnons dans chaque étape de votre transformation numérique agricole.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <span class="service-num">Service 01</span>
+        <div class="service-icon-wrap">💧</div>
+        <h3 class="service-title">Capteurs & Stations Météo Connectées</h3>
+        <p class="service-desc">Conception et vente de capteurs d'humidité du sol et de stations météorologiques connectées permettant un suivi précis et en temps réel des conditions de votre parcelle agricole.</p>
+        <div class="service-tags">
+          <span class="tag">IoT</span>
+          <span class="tag">Capteurs</span>
+          <span class="tag">Temps réel</span>
+          <span class="tag">Dashboard</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <span class="service-num">Service 02</span>
+        <div class="service-icon-wrap">📱</div>
+        <h3 class="service-title">Irrigation Goutte-à-Goutte Automatisée</h3>
+        <p class="service-desc">Installation clé en main de systèmes de goutte-à-goutte entièrement automatisés et pilotables depuis votre smartphone pour une gestion de l'eau optimale où que vous soyez.</p>
+        <div class="service-tags">
+          <span class="tag">Automatisation</span>
+          <span class="tag">Smartphone</span>
+          <span class="tag">Économie d'eau</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <span class="service-num">Service 03</span>
+        <div class="service-icon-wrap">📊</div>
+        <h3 class="service-title">Analyse de Données & Conseil Hydrique</h3>
+        <p class="service-desc">Exploitation intelligente de vos données agricoles pour identifier les axes d'amélioration, anticiper les besoins en eau et maximiser le rendement de vos cultures.</p>
+        <div class="service-tags">
+          <span class="tag">Data Analytics</span>
+          <span class="tag">IA</span>
+          <span class="tag">Conseil</span>
+          <span class="tag">Gestion hydrique</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <span class="service-num">Service 04</span>
+        <div class="service-icon-wrap">🔧</div>
+        <h3 class="service-title">Maintenance & Support Logiciel Continu</h3>
+        <p class="service-desc">Service de maintenance technique préventive et corrective de vos équipements, accompagné d'un support logiciel réactif pour garantir la continuité de vos opérations.</p>
+        <div class="service-tags">
+          <span class="tag">Maintenance</span>
+          <span class="tag">Support 24/7</span>
+          <span class="tag">Mises à jour</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────── TECHNOLOGY ──────────────── -->
+<section id="technologie">
+  <div class="container">
+    <div class="tech-inner">
+      <div class="tech-text reveal">
+        <span class="section-tag" style="color:var(--green-glow);background:rgba(62,201,122,.1);border-color:rgba(62,201,122,.2);">Notre Technologie</span>
+        <h2 class="section-title" style="color:#fff;">Une infrastructure IoT<br>de pointe pour l'agri<br>de demain</h2>
+        <p class="section-sub" style="color:rgba(255,255,255,.6);">Nous associons les dernières innovations en matière d'IoT, de connectivité et de traitement des données pour offrir une solution agricole intelligente, fiable et scalable.</p>
+        <div class="tech-features">
+          <div class="tech-feat">
+            <div class="feat-icon">📡</div>
+            <div class="feat-body">
+              <h4>Connectivité LoRaWAN & 4G</h4>
+              <p>Réseau longue portée optimisé pour les zones rurales et agricoles, même sans couverture 4G.</p>
+            </div>
+          </div>
+          <div class="tech-feat">
+            <div class="feat-icon">☁️</div>
+            <div class="feat-body">
+              <h4>Cloud & Traitement en temps réel</h4>
+              <p>Plateforme cloud sécurisée avec tableaux de bord intuitifs accessibles 24h/24.</p>
+            </div>
+          </div>
+          <div class="tech-feat">
+            <div class="feat-icon">🤖</div>
+            <div class="feat-body">
+              <h4>Intelligence Artificielle & Prédiction</h4>
+              <p>Algorithmes d'apprentissage automatique pour anticiper les besoins en irrigation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tech-visual reveal reveal-delay-2">
+        <div class="tech-card">
+          <div class="tc-header"><div class="tc-dot green"></div><span class="tc-title">Économie d'eau réalisée</span></div>
+          <div class="tc-bar"><div class="tc-fill green" id="bar1" style="width:0%"></div></div>
+          <div class="tc-stat">38% d'économie vs irrigation traditionnelle</div>
+        </div>
+        <div class="tech-card">
+          <div class="tc-header"><div class="tc-dot blue"></div><span class="tc-title">Précision des capteurs</span></div>
+          <div class="tc-bar"><div class="tc-fill blue" id="bar2" style="width:0%"></div></div>
+          <div class="tc-stat">Précision ±2% – 97% de fiabilité</div>
+        </div>
+        <div class="tech-card">
+          <div class="tc-header"><div class="tc-dot earth"></div><span class="tc-title">Couverture réseau</span></div>
+          <div class="tc-bar"><div class="tc-fill earth" id="bar3" style="width:0%"></div></div>
+          <div class="tc-stat">Jusqu'à 15 km de portée LoRa</div>
+        </div>
+        <div class="tech-card" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;background:rgba(255,255,255,.04);">
+          <div style="text-align:center;padding:10px;">
+            <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:#fff;">12</div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.5);">types de capteurs</div>
+          </div>
+          <div style="text-align:center;padding:10px;">
+            <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--green-glow);">99.9%</div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.5);">uptime plateforme</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────── ABOUT ──────────────── -->
+<section id="a-propos">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-text reveal">
+        <span class="section-tag">À Propos</span>
+        <h2 class="section-title">Une startup marocaine<br>au cœur de l'AgriTech</h2>
+        <p class="about-lead">
+          SmartAgri Solutions SARL AU est une entreprise innovante fondée en 2025 et domiciliée au Technopark de Casablanca, l'un des principaux hubs technologiques du Maroc. Notre mission : rendre l'agriculture intelligente accessible à tous les agriculteurs marocains grâce à l'IoT.
+        </p>
+        <div class="about-highlights">
+          <div class="about-item">
+            <span class="ai-icon">🏛️</span>
+            <div>
+              <h5>Statut juridique</h5>
+              <p>SARL AU — Capital social de 200 000 MAD, enregistrée à Casablanca, Maroc.</p>
+            </div>
+          </div>
+          <div class="about-item">
+            <span class="ai-icon">📍</span>
+            <div>
+              <h5>Siège social</h5>
+              <p>Technopark, Route de Nouaceur, Casablanca, Maroc — au cœur de l'innovation marocaine.</p>
+            </div>
+          </div>
+          <div class="about-item">
+            <span class="ai-icon">🌱</span>
+            <div>
+              <h5>Notre vision</h5>
+              <p>Réduire de 40% la consommation d'eau agricole au Maroc d'ici 2030 grâce à l'irrigation intelligente.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-panel reveal reveal-delay-2">
+        <h3>Notre Équipe</h3>
+        <p class="tp-sub">Une équipe pluridisciplinaire d'experts passionnés par l'AgriTech et l'IoT.</p>
+        <div class="team-members">
+          <div class="member">
+            <div class="member-avatar ceo">👩‍💼</div>
+            <div>
+              <div class="member-name">Mme Nouhaila Ait Ali Ou Mhand</div>
+              <div class="member-role">Fondatrice & Gérante</div>
+            </div>
+            <span class="member-badge">Direction</span>
+          </div>
+          <div class="member">
+            <div class="member-avatar eng">👨‍💻</div>
+            <div>
+              <div class="member-name">Ingénieur IoT Senior</div>
+              <div class="member-role">Architecture & Protocoles IoT</div>
+            </div>
+            <span class="member-badge">IoT</span>
+          </div>
+          <div class="member">
+            <div class="member-avatar eng">👩‍💻</div>
+            <div>
+              <div class="member-name">Ingénieur IoT Junior</div>
+              <div class="member-role">Capteurs & Intégration Hardware</div>
+            </div>
+            <span class="member-badge">IoT</span>
+          </div>
+          <div class="member">
+            <div class="member-avatar dev">📱</div>
+            <div>
+              <div class="member-name">Développeur Mobile</div>
+              <div class="member-role">Application iOS & Android</div>
+            </div>
+            <span class="member-badge">Dev</span>
+          </div>
+          <div class="member">
+            <div class="member-avatar tech">🔧</div>
+            <div>
+              <div class="member-name">Technicien Terrain</div>
+              <div class="member-role">Installation & Maintenance</div>
+            </div>
+            <span class="member-badge">Terrain</span>
+          </div>
+          <div class="member">
+            <div class="member-avatar sales">🤝</div>
+            <div>
+              <div class="member-name">Commercial</div>
+              <div class="member-role">Développement Business & Partenariats</div>
+            </div>
+            <span class="member-badge">Ventes</span>
+          </div>
+        </div>
+        <div class="manager-highlight">
+          <span class="mh-icon">🌟</span>
+          <div>
+            <div class="mh-label">Dirigée par</div>
+            <div class="mh-name">Mme Nouhaila Ait Ali Ou Mhand</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────── CONTACT ──────────────── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-info reveal">
+        <span class="section-tag">Contact</span>
+        <h2 class="section-title">Parlons de votre<br>projet agricole</h2>
+        <p class="section-sub">Notre équipe est disponible pour répondre à vos questions et vous proposer une solution adaptée à votre exploitation.</p>
+
+        <div class="info-cards">
+          <div class="info-card">
+            <span class="ic-icon">📍</span>
+            <div>
+              <div class="ic-label">Adresse</div>
+              <div class="ic-val">Technopark, Route de Nouaceur<br>Casablanca, Maroc</div>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="ic-icon">📞</span>
+            <div>
+              <div class="ic-label">Téléphone</div>
+              <div class="ic-val">Fixe : +212 5 22 99 88 77<br>GSM : +212 7 07 11 22 33</div>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="ic-icon">📧</span>
+            <div>
+              <div class="ic-label">Email</div>
+              <div class="ic-val">info@smartagri.ma</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="#" class="social-btn">in LinkedIn</a>
+          <a href="#" class="social-btn">𝕏 Twitter</a>
+          <a href="#" class="social-btn">▶ YouTube</a>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap reveal reveal-delay-2">
+        <div class="form-title">✉️ Envoyez-nous un message</div>
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nom">Nom complet *</label>
+              <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Adresse email *</label>
+              <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="tel">Téléphone</label>
+              <input type="tel" id="tel" name="tel" placeholder="+212 6 00 00 00 00">
+            </div>
+            <div class="form-group">
+              <label for="sujet">Sujet</label>
+              <input type="text" id="sujet" name="sujet" placeholder="Demande de devis...">
+            </div>
+            <div class="form-group full">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" placeholder="Décrivez votre projet agricole, la surface de vos parcelles, vos besoins en irrigation..." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">
+            🚀 Envoyer le message
+          </button>
+          <div class="form-success" id="formSuccess">
+            ✅ Merci ! Votre message a bien été envoyé. Nous vous répondrons dans les 24 heures.
+          </div>
+          <p class="form-note">🔒 Vos données sont confidentielles et ne seront jamais partagées avec des tiers.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────── FOOTER ──────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="logo-icon">🌿</div>
+          SmartAgri Solutions
+        </div>
+        <p class="footer-tagline">L'irrigation de demain — connectée, automatisée et au service d'une agriculture marocaine durable.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#a-propos">À Propos</a></li>
+          <li><a href="#services">Nos Services</a></li>
+          <li><a href="#technologie">Technologie</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Capteurs IoT</a></li>
+          <li><a href="#services">Irrigation automatisée</a></li>
+          <li><a href="#services">Analyse de données</a></li>
+          <li><a href="#services">Maintenance & Support</a></li>
+          <li><a href="https://app.smartagri.ma" target="_blank">Plateforme Client</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">Technopark, Casablanca</a></li>
+          <li><a href="tel:+21252299887">+212 5 22 99 88 77</a></li>
+          <li><a href="tel:+212707112233">+212 7 07 11 22 33</a></li>
+          <li><a href="mailto:info@smartagri.ma">info@smartagri.ma</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <strong style="color:rgba(255,255,255,.5);">Mentions Légales :</strong>
+        RC : CAS 123456 &nbsp;|&nbsp; Patente n° : 45210987 &nbsp;|&nbsp; ICE : 005544332211009<br>
+        SmartAgri Solutions SARL AU — Capital : 200 000 MAD — Siège : Technopark, Casablanca, Maroc
+      </div>
+      <div class="footer-copy">
+        © 2025 <span>SmartAgri Solutions</span>. Tous droits réservés.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Retour en haut">↑</button>
+
+<!-- ──────────────── JAVASCRIPT ──────────────── -->
+<script>
+  /* Navbar scroll effect */
+  const navbar = document.getElementById('navbar');
+  const btt = document.getElementById('btt');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY > 60;
+    navbar.classList.toggle('scrolled', scrolled);
+    btt.classList.toggle('show', window.scrollY > 400);
+
+    // animate tech bars on scroll into view
+    animateBars();
+  });
+
+  /* Hamburger toggle */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.style.display = mobileMenu.style.display === 'flex' ? 'none' : 'flex';
+  });
+  function closeMenu() {
+    hamburger.classList.remove('open');
+    mobileMenu.style.display = 'none';
+  }
+
+  /* Scroll reveal */
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  /* Tech bars animation */
+  let barsAnimated = false;
+  function animateBars() {
+    if (barsAnimated) return;
+    const bar1 = document.getElementById('bar1');
+    if (!bar1) return;
+    const rect = bar1.closest('section').getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.8) {
+      barsAnimated = true;
+      setTimeout(() => { bar1.style.width = '38%'; }, 200);
+      setTimeout(() => { document.getElementById('bar2').style.width = '97%'; }, 400);
+      setTimeout(() => { document.getElementById('bar3').style.width = '75%'; }, 600);
+    }
+  }
+
+  /* Counter animation */
+  function animateCounter(el, target, suffix, duration) {
+    let start = 0; const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start = Math.min(start + step, target);
+      el.textContent = Math.floor(start) + suffix;
+      if (start >= target) clearInterval(timer);
+    }, 16);
+  }
+
+  /* Contact form */
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '⏳ Envoi en cours...';
+    btn.disabled = true;
+    setTimeout(() => {
+      document.getElementById('formSuccess').classList.add('show');
+      e.target.reset();
+      btn.textContent = '🚀 Envoyer le message';
+      btn.disabled = false;
+      setTimeout(() => document.getElementById('formSuccess').classList.remove('show'), 6000);
+    }, 1400);
+  }
+
+  /* Smooth scroll for anchor links */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  /* Active nav link highlight */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(l => {
+      l.style.background = l.getAttribute('href') === '#' + current ? 'rgba(13,61,43,.1)' : '';
+      l.style.fontWeight  = l.getAttribute('href') === '#' + current ? '600' : '';
+    });
+  });
+</script>
+</body>
+</html>
